@@ -1,0 +1,107 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+import { CloseIcon, HeartIcon, MenuIcon } from "@/components/Icons";
+import { cn } from "@/lib/format";
+
+const links = [
+  { href: "/music", label: "Music" },
+  { href: "/videos", label: "Videos" },
+  { href: "/about", label: "About" },
+  { href: "/events", label: "Events" },
+  { href: "/contact", label: "Book" },
+];
+
+export function SiteHeader() {
+  const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  return (
+    <header
+      className={cn(
+        "sticky top-0 z-40 border-b transition-colors",
+        scrolled ? "border-line glass" : "border-transparent bg-transparent",
+      )}
+    >
+      <div className="container-x flex h-16 items-center justify-between gap-4">
+        <Link href="/" className="group flex items-center gap-3">
+          <span className="grid h-9 w-9 place-items-center rounded-full border border-sky/40 bg-sky/10 font-display text-[13px] tracking-tight text-sky-soft">
+            CX
+          </span>
+          <span className="leading-tight">
+            <span className="block text-[13px] font-semibold tracking-[0.12em] text-cream">CHIDEXAMI × XAMI</span>
+            <span className="block text-[9.5px] tracking-[0.2em] text-muted">TWIN GOSPEL CREATORS</span>
+          </span>
+        </Link>
+
+        <nav className="hidden items-center gap-7 md:flex">
+          {links.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className={cn(
+                "link-underline text-[13px] transition-colors",
+                pathname.startsWith(link.href) ? "text-sky-soft" : "text-cream/75 hover:text-cream",
+              )}
+            >
+              {link.label}
+            </Link>
+          ))}
+          <Link
+            href="/liked"
+            aria-label="Liked songs"
+            title="Liked songs"
+            className="text-cream/70 transition hover:text-sky-soft"
+          >
+            <HeartIcon size={17} />
+          </Link>
+          <Link href="/music" className="btn-sky !px-4 !py-2 !text-[12px]">
+            Listen now
+          </Link>
+        </nav>
+
+        <button
+          onClick={() => setOpen((value) => !value)}
+          className="rounded-full border border-line p-2 text-cream md:hidden"
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
+        >
+          {open ? <CloseIcon size={18} /> : <MenuIcon size={18} />}
+        </button>
+      </div>
+
+      {open ? (
+        <div className="border-t border-line bg-ink/95 md:hidden">
+          <nav className="container-x flex flex-col py-2">
+            {links.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={() => setOpen(false)}
+                className="border-b border-line/60 py-3 text-sm text-cream/85 last:border-none"
+              >
+                {link.label}
+              </Link>
+            ))}
+            <Link href="/liked" onClick={() => setOpen(false)} className="border-b border-line/60 py-3 text-sm text-cream/85">
+              Liked songs
+            </Link>
+            <Link href="/music" onClick={() => setOpen(false)} className="btn-sky my-4 w-full">
+              Listen now
+            </Link>
+          </nav>
+        </div>
+      ) : null}
+    </header>
+  );
+}

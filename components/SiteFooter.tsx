@@ -1,0 +1,71 @@
+import Link from "next/link";
+import { SocialIcon } from "@/components/Icons";
+import type { SiteInfo } from "@/lib/types";
+
+export function SiteFooter({ site }: { site: SiteInfo }) {
+  return (
+    <footer className="border-t border-line bg-surface/60">
+      <div className="container-x grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
+        <div>
+          <p className="display text-3xl text-cream">{site.name}</p>
+          <p className="mt-3 max-w-sm text-[13.5px] leading-[1.7] text-muted">{site.tagline}</p>
+          <div className="mt-6 flex flex-wrap items-center gap-2">
+            {site.socials.map((social) => (
+              <a
+                key={social.href + social.label}
+                href={social.href}
+                target="_blank"
+                rel="noreferrer"
+                className="grid h-9 w-9 place-items-center rounded-full border border-line text-muted transition hover:border-sky/50 hover:text-sky-soft"
+                aria-label={social.label}
+                title={social.label}
+              >
+                <SocialIcon label={social.label} />
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <div>
+          <p className="mb-4 text-[10px] uppercase tracking-[0.22em] text-muted">Explore</p>
+          <ul className="space-y-2 text-[13.5px] text-cream/80">
+            <li><Link href="/music" className="hover:text-sky-soft">Music</Link></li>
+            <li><Link href="/videos" className="hover:text-sky-soft">Videos</Link></li>
+            <li><Link href="/liked" className="hover:text-sky-soft">Liked</Link></li>
+            <li><Link href="/about" className="hover:text-sky-soft">About</Link></li>
+            <li><Link href="/events" className="hover:text-sky-soft">Events</Link></li>
+            <li><Link href="/contact" className="hover:text-sky-soft">Bookings</Link></li>
+          </ul>
+        </div>
+
+        <div>
+          <p className="mb-4 text-[10px] uppercase tracking-[0.22em] text-muted">Contact</p>
+          <ul className="space-y-2 text-[13.5px] text-cream/80">
+            {site.bookingEmail ? (
+              <li>
+                <a href={`mailto:${site.bookingEmail}`} className="hover:text-sky-soft">
+                  {site.bookingEmail}
+                </a>
+              </li>
+            ) : null}
+            {site.phone ? <li>{site.phone}</li> : null}
+            <li className="text-muted">{site.location}</li>
+            {site.label ? <li className="text-muted">{site.label}</li> : null}
+          </ul>
+        </div>
+      </div>
+
+      <div className="border-t border-line/70">
+        <div className="container-x flex flex-col gap-2 py-5 text-[10.5px] text-muted/70 sm:flex-row sm:items-center sm:justify-between">
+          <p>© {new Date().getFullYear()} {site.name}. All rights reserved.</p>
+          <p>
+            Built by{" "}
+            <a href="https://github.com/ebubexo1" target="_blank" rel="noreferrer" className="text-muted hover:text-sky-soft">
+              Chibueze Peter
+            </a>
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
+}
